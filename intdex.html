@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yue (Chris) Shen - Professional Career E-Portfolio</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #0284c7;
+            --accent-green: #16a34a;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --text-heading: #0f172a;
+            --border: #e2e8f0;
+            --code-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        nav {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-heading);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        nav a:hover {
+            background: #e0f2fe;
+            color: var(--accent);
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            color: var(--text-heading);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            color: var(--text-heading);
+            margin-bottom: 15px;
+            font-size: 1.35rem;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .meta-item strong {
+            color: var(--text-heading);
+            display: block;
+        }
+
+        .diagram-container {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .diagram-caption {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+        }
+
+        table.data-table th {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table.data-table td {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        table.data-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .code-box {
+            background: var(--code-bg);
+            color: #38bdf8;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 15px 0;
+            line-height: 1.4;
+            border-left: 4px solid var(--accent);
+        }
+
+        .jira-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-left: 4px solid #2563eb;
+            border-radius: 6px;
+            padding: 18px;
+            margin: 20px 0;
+        }
+
+        .jira-id {
+            font-family: monospace;
+            font-weight: bold;
+            color: #2563eb;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .btn-link:hover {
+            background-color: #0369a1;
+        }
+
+        .star-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .star-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .star-card .hbr-tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .star-card h4 {
+            color: var(--text-heading);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .star-letter {
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            border-left: 3px solid var(--accent);
+            margin-top: 20px;
+        }
+
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .timeline-item h4 {
+            color: var(--text-heading);
+            margin-bottom: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Yue (Chris) Shen</h1>
+        <p>Quantitative Financial Analyst | Enterprise Risk & Technology Systems Integration</p>
+        <div class="badges">
+            <span class="badge">Columbia University (M.S. ERM)</span>
+            <span class="badge">University of Utah (B.S. Finance)</span>
+            <span class="badge">CFA Level I Candidate</span>
+            <span class="badge">Python / SQL / Visio / Jira</span>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#mastery-pos">Project 1: CTI System Integration</a>
+        <a href="#mastery-dcf">Project 2: DCF & Risk Analytics Platform</a>
+        <a href="#star-bank">STAR Story Bank</a>
+        <a href="#career-plan">Strategic 1-Year Plan</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- PROJECT 1: YAMMI POS TELEPHONY INTEGRATION -->
+        <section id="mastery-pos">
+            <h2 class="section-title">🏆 Asset 1A: Telephony & POS System Integration Architecture</h2>
+            <div class="card">
+                <h3>Inbound Call Customer Journey Optimization & Screen Pop Architecture</h3>
+                <div class="meta-grid">
+                    <div class="meta-item"><strong>Company / Role</strong>Gala Circle Inc. (Yammii POS) | Systems BA Intern</div>
+                    <div class="meta-item"><strong>Target Platform</strong>RingCentral Cloud PBX / Yammii Core POS Engine</div>
+                    <div class="meta-item"><strong>Documentation</strong>Visio System Specification v1.2</div>
+                    <div class="meta-item"><strong>Impact Metrics</strong>-35% AHT | Churn 15% ➔ 2.4%</div>
+                </div>
+
+                <h4>1. Problem Statement & AS-IS Process Flow (Current State Friction)</h4>
+                <p>The legacy phone ordering workflow relied on manual verbal data retrieval. Front-of-house staff spent 45–60 seconds per call verifying phone numbers, creating long queues, high Average Handling Times (AHT), and lost customer records due to typos.</p>
+
+                <!-- AS-IS SVG Diagram -->
+                <div class="diagram-container">
+                    <div class="diagram-caption">Figure 1.1: AS-IS Process Mapping (Recreated from Microsoft Visio Flowchart)</div>
+                    <svg viewBox="0 0 700 120" width="100%" height="120">
+                        <rect x="5" y="25" width="110" height="60" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                        <text x="60" y="50" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#334155">Inbound Call</text>
+                        <text x="60" y="65" font-size="8.5" text-anchor="middle" fill="#64748b">Hotline Ringing</text>
+                        
+                        <path d="M 115 55 L 145 55" stroke="#64748b" stroke-width="1.5" fill="none"/>
+                        <polygon points="145,55 138,51 138,59" fill="#64748b"/>
+
+                        <rect x="145" y="25" width="115" height="60" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                        <text x="202" y="50" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#334155">Manual Greeting</text>
+                        <text x="202" y="65" font-size="8.5" text-anchor="middle" fill="#64748b">Staff answers</text>
+
+                        <path d="M 260 55 L 290 55" stroke="#64748b" stroke-width="1.5" fill="none"/>
+                        <polygon points="290,55 283,51 283,59" fill="#64748b"/>
+
+                        <rect x="290" y="25" width="120" height="60" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+                        <text x="350" y="45" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#991b1b">Verbal Data Elicitation</text>
+                        <text x="350" y="60" font-size="8.5" text-anchor="middle" fill="#b91c1c">"What's your number?"</text>
+                        <text x="350" y="73" font-size="8" text-anchor="middle" font-style="italic" fill="#ef4444">⚠️ Bottleneck: Typos</text>
+
+                        <path d="M 410 55 L 440 55" stroke="#64748b" stroke-width="1.5" fill="none"/>
+                        <polygon points="440,55 433,51 433,59" fill="#64748b"/>
+
+                        <rect x="440" y="25" width="120" height="60" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+                        <text x="500" y="50" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#991b1b">Manual Search Input</text>
+                        <text x="500" y="65" font-size="8.5" text-anchor="middle" fill="#b91c1c">Typing query into POS</text>
+
+                        <path d="M 560 55 L 590 55" stroke="#64748b" stroke-width="1.5" fill="none"/>
+                        <polygon points="590,55 583,51 583,59" fill="#64748b"/>
+
+                        <rect x="590" y="25" width="105" height="60" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                        <text x="642" y="50" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#334155">Order Intake</text>
+                        <text x="642" y="65" font-size="8.5" text-anchor="middle" fill="#64748b">View menu & cart</text>
+                    </svg>
+                </div>
+
+                <h4>2. TO-BE Optimized System Architecture</h4>
+                <p>The engineered TO-BE state utilizes <strong>Computer Telephony Integration (CTI) Webhooks</strong>. When a call triggers the RingCentral server, an automated API query intercepts caller metadata (ANI token), performs an indexed lookup string in the POS database, and delivers a context-rich screen pop directly to the host's terminal via WebSocket.</p>
+
+                <!-- TO-BE SVG Diagram -->
+                <div class="diagram-container">
+                    <div class="diagram-caption">Figure 2.1: TO-BE System Integration Mapping (Recreated from Visio Multi-Layer Architecture)</div>
+                    <svg viewBox="0 0 700 230" width="100%" height="230">
+                        <!-- LAYER 1 -->
+                        <rect x="5" y="5" width="690" height="60" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+                        <text x="15" y="20" font-size="8" font-weight="bold" fill="#94a3b8">CLOUD TELEPHONY LAYER</text>
+                        <rect x="25" y="25" width="160" height="32" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                        <text x="105" y="45" font-size="9" text-anchor="middle" font-weight="bold" fill="#0369a1">RingCentral Cloud PBX</text>
+                        
+                        <path d="M 105 57 L 105 100" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3,3" fill="none"/>
+                        <polygon points="105,100 101,93 109,93" fill="#0284c7"/>
+
+                        <!-- LAYER 2 -->
+                        <rect x="5" y="80" width="690" height="60" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+                        <text x="15" y="95" font-size="8" font-weight="bold" fill="#94a3b8">CORE SERVICES / INTEGRATION ENGINE</text>
+                        <rect x="25" y="100" width="160" height="32" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+                        <text x="105" y="120" font-size="9" text-anchor="middle" font-weight="bold" fill="#0f766e">Yammii POS API Gateway</text>
+
+                        <path d="M 185 116 L 260 116" stroke="#0d9488" stroke-width="1.5" fill="none"/>
+                        <polygon points="260,116 253,112 253,120" fill="#0d9488"/>
+
+                        <rect x="260" y="100" width="180" height="32" rx="3" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+                        <text x="350" y="120" font-size="9" text-anchor="middle" font-weight="bold" fill="#0f766e">Yammii Relational Database</text>
+
+                        <path d="M 350 132 L 350 175" stroke="#0d9488" stroke-width="1.5" fill="none"/>
+                        <polygon points="350,175 346,168 354,168" fill="#0d9488"/>
+
+                        <!-- LAYER 3 -->
+                        <rect x="5" y="155" width="690" height="60" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+                        <text x="15" y="170" font-size="8" font-weight="bold" fill="#94a3b8">TERMINAL PRESENTATION LAYER</text>
+                        <rect x="180" y="175" width="340" height="32" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                        <text x="350" y="195" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#166534">Yammii POS UI: Instant Screen Pop & Historical Context</text>
+                    </svg>
+                </div>
+
+                <h4>3. Data Mapping Specifications & API Contract</h4>
+                <p>Designed the database transformation rules mapping raw RingCentral JSON telemetry payload parameters to indexed relational DB fields:</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Source Attribute (RingCentral JSON)</th>
+                            <th>Data Type</th>
+                            <th>Target Field (Yammii DB Cluster)</th>
+                            <th>Transformation & Business Logic Rule</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>body.telephonySession.parties[0].from.phoneNumber</code></td>
+                            <td>String (VARCHAR)</td>
+                            <td><code>yammi_db.customers.phone_primary</code></td>
+                            <td>Strip country code ("+1"), remove spaces and hyphens. Sanitize and store as clean 10-digit lookup string.</td>
+                        </tr>
+                        <tr>
+                            <td><code>body.telephonySession.id</code></td>
+                            <td>String (UUID)</td>
+                            <td><code>yammi_db.call_logs.session_token</code></td>
+                            <td>Foreign key link for telemetry tracking inside historical customer detail records.</td>
+                        </tr>
+                        <tr>
+                            <td><em>Generated Field</em></td>
+                            <td>Integer</td>
+                            <td><code>yammi_db.orders.lifetime_count</code></td>
+                            <td>Aggregate count loop: <code>COUNT(order_id) WHERE customer_id = matched_id</code>. Triggers VIP alert if > 15.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="code-box">
+GET /api/v1/pos/integration/telephony/lookup?caller_id=9175550198
+Host: api.gala-circle.yammi-pos.internal
+Authorization: Bearer cti_sec_token_prod_8973b
+
+[Response Payload - HTTP 200 OK]
+{
+  "status": "match_found",
+  "customer_data": {
+    "customer_id": 88412,
+    "first_name": "David",
+    "last_name": "Miller",
+    "tier": "VIP_Loyalty",
+    "lifetime_orders": 24,
+    "last_ordered_items": ["Spicy Tuna Tartare", "Crispy Peking Duck Flatbread"],
+    "delivery_address_default": "120 Albany St, New Brunswick, NJ 08901"
+  }
+}
+                </div>
+
+                <h4>4. Jira Requirements & Agile Sprint Deliverable</h4>
+                <div class="jira-card">
+                    <div class="jira-id">🎫 JIRA STORY ID: YMPOS-7821</div>
+                    <p><strong>Title:</strong> Frontend CTI Screen Pop Render Interface Framework</p>
+                    <p><strong>Description:</strong> As a checkout agent taking inbound orders, I want the POS terminal screen to trigger a responsive background modal whenever an unassigned inbound call rings, so I can immediately view customer details before answering.</p>
+                    <p style="margin-top: 8px;"><strong>Acceptance Criteria (Definition of Done):</strong></p>
+                    <ul style="margin-left: 20px; font-size: 0.9rem; color: #334155;">
+                        <li>Capture WebSocket broadcasts with processing latency &lt; 350ms from ring event.</li>
+                        <li>If status equals <code>"match_found"</code>, render teal sidebar modal showing Name, Lifetime Orders, and History.</li>
+                        <li>Provide <strong>"Initiate Quick Cart Creation"</strong> button mapping active profile into checkout.</li>
+                        <li>If status reports <code>"404_not_found"</code>, render alert modal showing <strong>"New Customer Registration"</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECT 2: AUTOMATED DCF & PORTFOLIO RISK ANALYTICS PLATFORM -->
+        <section id="mastery-dcf">
+            <h2 class="section-title">📊 Asset 1B: Automated DCF & Portfolio Risk Analytics Platform</h2>
+            <div class="card">
+                <h3>Full-Stack Financial Modeling & Quantitative Risk Engine</h3>
+                <div class="meta-grid">
+                    <div class="meta-item"><strong>Live Web Application</strong><a href="https://financial-toolkit-03-yuec691.streamlit.app/" target="_blank" style="color: var(--accent); font-weight: bold;">financial-toolkit-03-yuec691.streamlit.app</a></div>
+                    <div class="meta-item"><strong>Tech Stack</strong>Python, Streamlit, SciPy, Pandas, NumPy, Plotly, yfinance</div>
+                    <div class="meta-item"><strong>Core Modules</strong>Constrained Portfolio Optimizer, VaR/Expected Shortfall, DCF Engine</div>
+                    <div class="meta-item"><strong>Development Methodology</strong>Gemini & Claude Code assisted development</div>
+                </div>
+
+                <h4>1. Project Overview & Architecture</h4>
+                <p>Designed and iteratively deployed a cloud-based financial analytics web platform that automates complex quantitative modeling tasks. The platform bridges live market REST API data extractions with mathematical optimization engines to eliminate manual spreadsheet dependency.</p>
+
+                <h4>2. Key Functional Modules</h4>
+                <ul style="margin-left: 20px; font-size: 0.95rem; color: #334155; margin-bottom: 15px;">
+                    <li><strong>Constrained Portfolio Optimization:</strong> Applied SciPy's <code>SLSQP</code> (Sequential Least Squares Programming) optimizer to construct maximum-Sharpe and minimum-volatility portfolios under custom weight constraints.</li>
+                    <li><strong>Quantitative Risk Analytics:</strong> Calculated historical Value-at-Risk (VaR) and Expected Shortfall (Tail VaR / ES) using real-time asset return distributions.</li>
+                    <li><strong>Automated DCF & Target Price Valuation:</strong> Built an interactive valuation module calculating dynamic WACC (linking live 10-year Treasury yields) and stress-testing revenue growth, EBIT margins, and CapEx across 5-year forecast horizons.</li>
+                </ul>
+
+                <a href="https://financial-toolkit-03-yuec691.streamlit.app/" target="_blank" class="btn-link">🚀 Launch Live Financial Analytics Platform ➔</a>
+            </div>
+        </section>
+
+        <!-- SECTION 2: STAR STORY BANK -->
+        <section id="star-bank" style="margin-top: 50px;">
+            <h2 class="section-title">📚 Asset 2: Behavioral Agility & Resilience Story Bank</h2>
+            <div class="star-grid">
+                
+                <!-- Updated Q1 -->
+                <div class="star-card">
+                    <span class="hbr-tag">Drucker: Feedback Analysis</span>
+                    <h4>Q1: "What is your greatest strength?"</h4>
+                    <p><span class="star-letter">S:</span> While building my Automated DCF Valuation Model, the core engine functioned, but I closely scrutinized the user workflow for hidden process vulnerabilities.</p>
+                    <p><span class="star-letter">T:</span> Safeguard data integrity and eliminate human input risks before errors could distort valuation outputs.</p>
+                    <p><span class="star-letter">A:</span> Exercised keen attention to detail by identifying that forcing users to manually enter 3-year historical statements was a major operational hazard. I re-architected the system to integrate enterprise REST APIs for automated ticker data retrieval.</p>
+                    <p><span class="star-letter">R:</span> Completely eliminated human entry errors, ensured 100% data consistency, and streamlined the workflow into a bulletproof pipeline.</p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="star-card">
+                    <span class="hbr-tag">DiSCflex: Style Flexing</span>
+                    <h4>Q2: "Describe a time you dealt with conflict."</h4>
+                    <p><span class="star-letter">S:</span> Tension arose between risk-averse store managers and technical developers during the Yammii POS CTI rollout.</p>
+                    <p><span class="star-letter">T:</span> Align both stakeholder groups to secure sign-off on integration specifications.</p>
+                    <p><span class="star-letter">A:</span> Flexed my communication style using DiSCflex insights: presented visual Visio workflow diagrams to managers (High S) while delivering structured Jira stories to developers (High C).</p>
+                    <p><span class="star-letter">R:</span> Achieved 100% stakeholder sign-off across 15+ user stories, deploying the system on schedule.</p>
+                </div>
+
+                <!-- Q3 -->
+                <div class="star-card">
+                    <span class="hbr-tag">VUCA & GRIT Framework</span>
+                    <h4>Q3: "How do you handle a fast-paced environment?"</h4>
+                    <p><span class="star-letter">S:</span> Supported due diligence and valuation for a HK$2B IPO at Morgan Stanley amidst volatile market conditions.</p>
+                    <p><span class="star-letter">T:</span> Reconcile financial records across 15 global subsidiaries under strict deadlines.</p>
+                    <p><span class="star-letter">A:</span> Demonstrated GRIT by mastering Power Query to normalize disparate sector datasets and verify fixed-asset schedules overnight.</p>
+                    <p><span class="star-letter">R:</span> Successfully supported accurate consolidated financial statements and prospectus disclosures.</p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="star-card">
+                    <span class="hbr-tag">Christensen: Integrity</span>
+                    <h4>Q4: "How do you make difficult decisions?"</h4>
+                    <p><span class="star-letter">S:</span> Uncovered contract documentation anomalies during a state-owned enterprise audit at Dongfang Accounting Firm.</p>
+                    <p><span class="star-letter">T:</span> Decide whether to gloss over minor gaps to meet the deadline or conduct a full review.</p>
+                    <p><span class="star-letter">A:</span> Applied Christensen's principle of 100% integrity, conducting substantive sampling across 67 commercial contracts.</p>
+                    <p><span class="star-letter">R:</span> Identified control gaps in 17 projects, helping the client avoid ~RMB 1M in potential fines.</p>
+                </div>
+
+                <!-- Updated Q5 -->
+                <div class="star-card">
+                    <span class="hbr-tag">Mastery & Freedom</span>
+                    <h4>Q5: "Where do you see yourself in 5 years?"</h4>
+                    <p><span class="star-letter">S:</span> Driven by a desire to democratize institutional-grade equity analysis and investment technology.</p>
+                    <p><span class="star-letter">T:</span> Combine my enterprise risk foundation with advanced AI software tools to empower non-professional investors.</p>
+                    <p><span class="star-letter">A:</span> Master quantitative modeling, AI agent frameworks, and prompt engineering to design intuitive, high-precision analytics applications.</p>
+                    <p><span class="star-letter">R:</span> Positioned as an AI & Risk innovator developing accessible investment applications that help everyday investors make confident, data-driven decisions.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: STRATEGIC 1-YEAR CAREER PLAN -->
+        <section id="career-plan" style="margin-top: 50px;">
+            <h2 class="section-title">🎯 Asset 3: Strategic 1-Year Career Plan</h2>
+            <div class="card">
+                <h3>Target Environment (Drucker: Where You Belong)</h3>
+                <p>Global Financial Institutions, Enterprise Risk Units, or Financial Advisory practices in New York City that value quantitative rigor, data-driven decision-making, and proactive risk governance.</p>
+
+                <!-- Updated Timeline -->
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Quarter 3 2026: Experiment 1 — AI Research & Personal Product R&D</h4>
+                        <p>Conduct dedicated R&D on LLMs, prompt engineering, and AI coding agents (Claude Code, Gemini) to build consumer-facing micro-SaaS applications that automate equity research and DCF modeling.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Quarter 4 2026: Experiment 2 — Domain Mastery & Credentials</h4>
+                        <p>Sit for the CFA Level I exam in November 2026 and complete Columbia M.S. in ERM coursework with a GPA above 3.75.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Quarter 1 2027: Experiment 3 — Product Launch & Thought Leadership</h4>
+                        <p>Deploy live AI-powered investment tools to the public, conduct 20+ strategic coffee chats with NYC institutional leaders, and publish independent valuation research.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Quarter 2 2027: Full-Time Target Execution</h4>
+                        <p>Step into a full-time Risk/Financial Analyst role, applying AI automation, Python analytics, and system workflow modeling to drive immediate organizational impact.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Yue (Chris) Shen | Columbia University Master of Science in Enterprise Risk Management</p>
+    </footer>
+
+</body>
+</html>
